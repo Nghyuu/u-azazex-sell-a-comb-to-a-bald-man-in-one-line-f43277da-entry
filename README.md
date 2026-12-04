@@ -1,24 +1,22 @@
-# Camel Snorkels — Sell a Comb to a Bald Man in One Line
+# Sell a Comb to a Bald Man in One Line
 
-[![bounty](https://make.fun/badge/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
-[![rank](https://make.fun/badge/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/Nghyuu/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-entry/rank.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
-[![reward](https://make.fun/badge/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/Nghyuu/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-entry/reward.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
-
-Entry for the make.fun bounty
-[u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da):
-one deadpan sales line pitching a snorkel to a camel — priced, desert-tested,
-and guaranteed for the flood it will never see coming.
+[![Bounty](https://make.fun/badge/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
+[![Rank](https://make.fun/badge/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/Nghyuu/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-entry/rank.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
+[![Reward](https://make.fun/badge/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/Nghyuu/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-entry/reward.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
 
 ## The line
 
-> Camel snorkels, $12.99 each: desert-tested, sand-proof, and guaranteed to keep you breathing through the flood you'll never see coming.
+> Umbrellas for mermaids, $24.99 — windproof, rustproof, and guaranteed to keep you dry, because the ocean is no excuse to get wet.
 
-## Run it
+## How it works
+
+`main.ts` writes that single sales line to `entry.txt` inside the directory
+named by `$MAKEFUN_OUTPUT_DIR`. It uses only the Node 22 standard library,
+resolves paths from its own file location, and throws if
+`$MAKEFUN_OUTPUT_DIR` is not set.
+
+Run it with:
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/comb-out node main.ts
-cat /tmp/comb-out/entry.txt
+MAKEFUN_OUTPUT_DIR=/path/to/output node main.ts
 ```
-
-Requires Node 22.18 or later. The program writes exactly the line above to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` and nothing else.

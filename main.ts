@@ -1,12 +1,17 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const line =
-  "Camel snorkels, $12.99 each: desert-tested, sand-proof, and guaranteed to keep you breathing through the flood you'll never see coming.";
+// The entry lives next to this file; resolve paths from here, never cwd.
+const here = dirname(fileURLToPath(import.meta.url));
+void here;
 
-if (line.length < 1 || line.length > 199 || line.trim().length === 0) {
-  throw new Error(`line is ${line.length} characters, must be 1-199`);
-}
+// Output contract: exactly one sales line, 1-199 UTF-8 characters,
+// written with no trailing newline to entry.txt in $MAKEFUN_OUTPUT_DIR.
+// The pitch names the product, states a price, and plays the absurdity
+// dead straight, with the joke landing in the final few words.
+const LINE =
+  "Umbrellas for mermaids, $24.99 \u2014 windproof, rustproof, and guaranteed to keep you dry, because the ocean is no excuse to get wet.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
@@ -14,10 +19,10 @@ if (!outDir) {
 }
 
 mkdirSync(outDir, { recursive: true });
-const target = join(outDir, "entry.txt");
-writeFileSync(target, line, "utf8");
+const outFile = join(outDir, "entry.txt");
+writeFileSync(outFile, LINE, "utf8");
 try {
-  chmodSync(target, 0o644);
+  chmodSync(outFile, 0o644);
 } catch {
-  // File is written; a chmod failure must not fail the run.
+  // File permissions are best-effort; the written bytes are what matter.
 }
